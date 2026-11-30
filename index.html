@@ -15,7 +15,7 @@
     --line:#2A4556; --line2:#3B5A6D;
     --text:#E9F0F4; --muted:#93A9B7; --faint:#647D8C;
     --ok:#4FBF8F; --warn:#E3A34A;
-    --text2:#CAD8E1; --barra:#9DB4C3; --fora:rgba(0,0,0,.22);
+    --text2:#CAD8E1; --barra:#9DB4C3; --fora:rgba(0,0,0,.22); --destaque:#6FB6DA;
     --k:1;
   }
   /* Modo diurno */
@@ -25,7 +25,7 @@
     --line:#D3DEE4; --line2:#B9CAD3;
     --text:#355564; --muted:#6A8492; --faint:#97ABB6;
     --ok:#1E8A5A; --warn:#A8650A;
-    --text2:#355564; --barra:#355564; --fora:#F3F6F8;
+    --text2:#355564; --barra:#8FA6B3; --fora:#F3F6F8; --destaque:#355564;
   }
   .marca .logo-claro{display:none}
   body.claro .marca .logo-claro{display:block}
@@ -196,6 +196,147 @@
   body.vista-mes .tipo-nome{font-size:16px}
   body.vista-mes .cli{font-size:15px;padding:5px 0}
 
+
+  /* ---------- Cantos mais suaves ---------- */
+  .dia, aside, .painel{border-radius:14px}
+  .card{border-radius:8px}
+  .mais{border-radius:8px}
+  #btnMenu, #selSemana, #selTecnico, #selPeriodo, #btnTema{border-radius:8px}
+  .dia-topo{border-radius:14px 14px 0 0}
+
+  /* ---------- Card clicável ---------- */
+  .card{cursor:pointer;transition:border-color .15s, background-color .15s}
+  .card:hover{border-color:var(--line2);background-color:var(--card2)}
+  .card.agendada:hover{background-color:rgba(127,160,185,.06)}
+  .card:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+
+  /* ---------- Abas Programação / Dashboards ---------- */
+  .vistas{display:flex;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:3px;gap:2px}
+  .vistas button{font:inherit;font-size:15px;font-weight:600;color:var(--muted);background:none;border:0;border-radius:7px;padding:7px 14px;cursor:pointer}
+  .vistas button:hover{color:var(--text)}
+  .vistas button.ativa{background:var(--card2);color:var(--text)}
+  #selPeriodo{appearance:none;-webkit-appearance:none;font:inherit;font-size:16px;font-weight:600;color:var(--text);cursor:pointer;
+              background:var(--panel);border:1px solid var(--line2);padding:8px 40px 8px 14px;min-width:240px}
+  #selPeriodo option{background:var(--panel);color:var(--text)}
+  body.vista-dash #btnMenu{display:none}
+
+  /* ---------- Detalhe da atividade ---------- */
+  #detalhe{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;
+           background:rgba(4,9,15,.6);font-family:inherit}
+  #detalhe.aberto{display:flex}
+  .det-caixa{width:min(580px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--panel);color:var(--text);
+             border:1px solid var(--line2);border-top:5px solid var(--cor);border-radius:16px;padding:26px 28px 24px;
+             box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .det-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .det-topo .eyebrow{font-size:12px}
+  .det-topo h3{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:6px}
+  .det-fechar{font:inherit;font-size:28px;line-height:1;background:none;border:0;color:var(--muted);cursor:pointer;padding:0 4px}
+  .det-fechar:hover{color:var(--text)}
+  .det-status{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+              padding:4px 10px;border-radius:6px;border:1px solid currentColor}
+  .det-status.ok{color:var(--ok)} .det-status.warn{color:var(--warn)} .det-status.neutro{color:var(--muted)}
+  .det-lista{display:grid;grid-template-columns:150px 1fr;margin-top:18px;border-top:1px solid var(--line)}
+  .det-lista dt,.det-lista dd{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .det-lista dt{color:var(--muted)}
+  .det-lista dd{font-weight:500}
+  .det-lista dd .det-tec{display:block}
+  .det-cor{display:inline-block;width:10px;height:10px;background:var(--cor);margin-right:8px;border-radius:2px}
+
+  /* ---------- Dashboards ---------- */
+  #dash{display:none;min-height:0;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1.05fr) minmax(0,1fr);gap:20px}
+  body.vista-dash #dash{display:grid}
+  body.vista-dash #semana, body.vista-dash #mes, body.vista-dash aside{display:none}
+  body.vista-dash main{grid-template-columns:minmax(0,1fr)}
+  #dash .painel{overflow:hidden}
+  .d-semanas{grid-column:span 4}
+  .d-tipos{grid-column:span 2}
+  .d-clientes,.d-tecnicos,.d-dias{grid-column:span 2}
+  .painel .sub-t{font-size:13px;color:var(--muted);margin-top:8px}
+
+  .bv-area{position:relative;flex:1;min-height:0;display:flex;align-items:stretch;gap:14px;margin-top:14px;padding-top:4px}
+  .bv{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+  .bv .trilho{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+  .bv .val{font-size:17px;font-weight:600;white-space:nowrap;margin-bottom:6px}
+  .bv .val small{display:block;text-align:center;font-size:12px;font-weight:500;color:var(--muted)}
+  .bv .col{width:min(84px,80%);background:var(--barra);border-radius:6px 6px 0 0;min-height:3px}
+  .bv.atual .col{background:var(--destaque)}
+  .bv .rot{font-size:13px;font-weight:600;color:var(--muted);padding-top:8px;margin-top:0;border-top:1px solid var(--line2);width:100%;text-align:center;white-space:nowrap}
+  .bv.atual .rot{color:var(--text)}
+  .linha-media{position:absolute;left:0;right:0;border-top:1px dashed var(--muted);pointer-events:none}
+  .linha-media span{position:absolute;right:0;top:-22px;font-size:12px;font-weight:600;color:var(--muted);background:var(--panel);padding:0 6px}
+
+  .bh-lista{display:flex;flex-direction:column;gap:8px;margin-top:14px;min-height:0;overflow:hidden}
+  .bh{display:grid;grid-template-columns:minmax(0,var(--nomeL,150px)) minmax(0,1fr) 150px;align-items:center;gap:10px;font-size:14px}
+  .d-tecnicos{--nomeL:200px}
+  .bh.outros .nome{color:var(--muted)}
+  .bh.outros .tr div{background:var(--line2)}
+  .bh .nome{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}
+  .bh .nome i{width:9px;height:9px;border-radius:2px;background:var(--cor);flex:none}
+  .bh .tr{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+  .bh .tr div{height:100%;background:var(--cor, var(--barra));border-radius:6px}
+  .bh .v{font-weight:600;white-space:nowrap;text-align:right}
+  .bh .v small{font-weight:500;color:var(--muted);margin-left:4px}
+
+  /* ---------- Telas menores: layout fluido, com rolagem ---------- */
+  body.fluido{overflow:visible;height:auto;min-height:100%}
+  html:has(body.fluido){overflow:auto;height:auto}
+  body.fluido #stage{position:static;width:auto;height:auto;transform:none !important;display:block;padding:20px 18px 32px}
+  body.fluido header{flex-wrap:wrap;gap:18px;padding-bottom:18px;margin-bottom:18px}
+  body.fluido .marca{flex:1 1 auto;min-width:0}
+  body.fluido .marca img{width:60px;height:60px}
+  body.fluido .marca .sep{height:54px}
+  body.fluido h1{font-size:30px}
+  body.fluido #periodo{font-size:16px}
+  body.fluido .linha-periodo{flex-wrap:wrap;gap:8px}
+  body.fluido .resumo{flex-wrap:wrap;row-gap:12px}
+  body.fluido .kpi{min-width:0;padding:0 18px}
+  body.fluido .kpi:first-child{padding-left:0}
+  body.fluido .kpi strong{font-size:30px}
+  body.fluido #nav{flex-wrap:wrap;margin:0 0 18px}
+  body.fluido #abas{flex-wrap:wrap}
+  body.fluido #btnTema{margin-left:0}
+  body.fluido main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+  body.fluido #semana{grid-template-columns:repeat(auto-fill,minmax(230px,1fr)) !important}
+  body.fluido .corpo{overflow:visible}
+  body.fluido .card{height:auto !important}
+  body.fluido .dia.vazio .corpo{min-height:70px}
+  body.fluido #mes{grid-template-columns:minmax(0,1fr)}
+  body.fluido #calendario{grid-auto-rows:minmax(90px,auto)}
+  body.fluido #grafico{height:300px;flex:none}
+  body.fluido #dash{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  body.fluido #dash > .painel{grid-column:auto}
+  body.fluido .bv-area{height:300px;flex:none}
+  body.fluido .d-tecnicos .bh-lista, body.fluido .bh-lista{overflow:visible}
+  body.fluido #gaveta{position:fixed;width:min(380px,88vw)}
+  body.fluido #veu{position:fixed}
+  body.fluido .marca, body.fluido .marca *{white-space:normal}
+  body.fluido .sel{flex:1 1 220px;min-width:0}
+  body.fluido #selSemana, body.fluido #selTecnico, body.fluido #selPeriodo{width:100%;min-width:0}
+  body.fluido #abas{flex:1 1 100%}
+  body.fluido .kpi span{white-space:normal}
+  @media (max-width:560px){
+    body.fluido #stage{padding:16px 14px 28px}
+    body.fluido .marca{gap:14px}
+    body.fluido .marca img{width:46px;height:46px}
+    body.fluido .marca .sep{display:none}
+    body.fluido .eyebrow{font-size:11px;letter-spacing:.1em}
+    body.fluido h1{font-size:24px}
+    body.fluido #periodo{font-size:14px}
+    body.fluido .resumo{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+    body.fluido .kpi{text-align:left;border-left:0;padding:0}
+    body.fluido .kpi span{font-size:11px}
+    body.fluido .kpi strong{font-size:26px;margin-top:2px}
+    body.fluido #abas label{margin-left:0;flex:1 1 100%;margin-bottom:-4px}
+    body.fluido .vistas{flex:1 1 100%}
+    body.fluido .vistas button{flex:1}
+    body.fluido .bh{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 76px;--nomeL:auto}
+    body.fluido .bh .v small{display:block;text-align:right;margin-left:0}
+    body.fluido .det-lista{grid-template-columns:110px 1fr}
+    body.fluido .bv .val{font-size:14px}
+    body.fluido .bv .val small{font-size:11px}
+    body.fluido .bv-area{gap:6px}
+    body.fluido .bv .rot{font-size:11px}
+  }
 </style>
 </head>
 <body>
@@ -213,6 +354,10 @@
     <div class="resumo" id="resumo"></div>
   </header>
   <nav id="nav">
+    <div class="vistas" role="tablist">
+      <button id="vProg" role="tab">Programação</button>
+      <button id="vDash" role="tab">Dashboards</button>
+    </div>
     <button id="btnMenu" aria-label="Abrir seleção de mês"><span><i></i><i></i><i></i></span>Meses</button>
     <div id="abas"></div>
     <button id="btnTema" aria-label="Alternar modo diurno e noturno"><i></i><span>Modo diurno</span></button>
@@ -222,6 +367,13 @@
     <section id="mes">
       <div class="painel"><h2>Calendário do mês</h2><div id="calendario"></div></div>
       <div class="painel"><h2>Horas por semana</h2><div id="grafico"></div></div>
+    </section>
+    <section id="dash">
+      <div class="painel d-semanas"><h2>Horas trabalhadas por semana</h2><p class="sub-t" id="dSemSub"></p><div class="bv-area" id="dSemanas"></div></div>
+      <div class="painel d-tipos"><h2>Horas por tipo de demanda</h2><div class="bh-lista" id="dTipos"></div></div>
+      <div class="painel d-clientes"><h2>Horas por cliente</h2><div class="bh-lista" id="dClientes"></div></div>
+      <div class="painel d-tecnicos"><h2>Horas por técnico</h2><p class="sub-t">Cada técnico soma a duração das atividades em que participou.</p><div class="bh-lista" id="dTecnicos"></div></div>
+      <div class="painel d-dias"><h2>Horas por dia da semana</h2><div class="bv-area" id="dDias"></div></div>
     </section>
     <aside>
       <h3>Por tipo de demanda</h3>
@@ -239,6 +391,7 @@
     <div id="meses"></div>
   </div>
 </div>
+<div id="detalhe" role="dialog" aria-modal="true" aria-labelledby="detTitulo"></div>
 <script>
 /* =====================================================================
    PAINEL SEMANAL | KVM Pro AV, Clientes Diversos
@@ -437,6 +590,7 @@ function prepararSemana(sem, segFixo){
     const lista = itens.filter(d => d.dt.toDateString() === dt.toDateString());
     if (i < 5 || lista.length) dias.push({dt, lista, min: lista.reduce((a,d)=>a+d.min,0)});
   }
+  itens.forEach((x, i) => x.id = `${iso(seg)}-${i}`);
   const comTempo = itens.filter(d => d.estado === "feita");
   return {
     sem, itens, dias, seg, chave: iso(seg), fimSem: dias[dias.length-1].dt,
@@ -564,7 +718,7 @@ function cardHTML(x, h){
               : est === "andamento" ? `<span>Desde ${hora(x.ini)}</span><em>Em andamento</em>`
               : est === "realizada" ? `<span>Sem horário registrado</span><em>Concluída</em>`
               : `<span>${x.ag !== null ? hora(x.ag) + (x.agFim !== null ? " às " + hora(x.agFim) : "") : "Horário a definir"}</span><em>Agendada</em>`;
-  return `<div class="card ${est === "agendada" ? "agendada" : est === "andamento" ? "andamento" : ""}" style="--cor:${corCli(x.cliente)};height:${h ? h+"px" : "auto"}">
+  return `<div class="card ${est === "agendada" ? "agendada" : est === "andamento" ? "andamento" : ""}" data-id="${x.id}" tabindex="0" role="button" aria-label="Ver detalhes: ${esc(x.titulo)}" style="--cor:${corCli(x.cliente)};height:${h ? h+"px" : "auto"}">
     <div class="c-tit">${esc(x.titulo)}</div>
     ${meta ? `<div class="c-meta">${esc(meta)}</div>` : ""}
     <div class="c-hora">${horario}</div>
@@ -577,6 +731,12 @@ function desenharCards(S){
   const stage = document.getElementById("stage");
   const corpos = [...document.querySelectorAll(".dia .corpo")];
   if (!corpos.length) return;
+  if (document.body.classList.contains("fluido")){
+    /* telas menores: cards na altura natural, um embaixo do outro, com rolagem da página */
+    stage.style.setProperty("--k", 1);
+    S.dias.forEach((d, i) => { if (d.lista.length) corpos[i].innerHTML = d.lista.map(x => cardHTML(x, 0)).join(""); });
+    return;
+  }
   const cs = getComputedStyle(corpos[0]);
   /* altura útil de cada dia (o cabeçalho do dia pode ter uma ou duas linhas) */
   S.dias.forEach((d, i) => d.alt = corpos[i].clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom));
@@ -711,25 +871,40 @@ function mostrarMes(chaveMes, L){
 const params = new URLSearchParams(location.search);
 const MODO_TV = params.get("tv") === "1";
 const ultima = SEM[SEM.length-1];
-const estadoPadrao = () => ({vista:"semana", semana: ultima.chave, mes: ultima.mes, tecnico: ""});
+const estadoPadrao = () => ({vista:"semana", semana: ultima.chave, mes: ultima.mes, tecnico: "", periodo: "todos"});
 let estado = estadoPadrao();
 if (params.get("semana") && SEM.some(S => S.chave === params.get("semana"))){
   estado.semana = params.get("semana"); estado.mes = SEM.find(S => S.chave === estado.semana).mes;
 }
 if (!MODO_TV && params.get("mes") && MESES_LISTA.includes(params.get("mes"))){ estado.vista = "mes"; estado.mes = params.get("mes"); }
 if (!MODO_TV && params.get("tecnico")) estado.tecnico = params.get("tecnico");
+if (!MODO_TV && params.get("vista") === "dashboards"){ estado.vista = "dash"; if (MESES_LISTA.includes(params.get("periodo"))) estado.periodo = params.get("periodo"); }
 
 function renderNav(){
+  document.getElementById("vProg").classList.toggle("ativa", estado.vista !== "dash");
+  document.getElementById("vDash").classList.toggle("ativa", estado.vista === "dash");
+  document.getElementById("vProg").setAttribute("aria-selected", estado.vista !== "dash");
+  document.getElementById("vDash").setAttribute("aria-selected", estado.vista === "dash");
   const semanas = SEM.filter(S => S.mes === estado.mes);
   const atual = estado.vista === "mes" ? "mes" : estado.semana;
+  if (estado.vista === "dash"){
+    document.getElementById("abas").innerHTML =
+      `<label for="selPeriodo">Período</label>
+       <div class="sel"><select id="selPeriodo">
+         <option value="todos"${estado.periodo==="todos" ? " selected" : ""}>Todo o período</option>
+         ${MESES_LISTA.slice().reverse().map(m => `<option value="${m}"${estado.periodo===m ? " selected" : ""}>${cap(nomeMes(m))}</option>`).join("")}
+       </select></div>`;
+    document.getElementById("selPeriodo").addEventListener("change", e => { estado.periodo = e.target.value; render(); });
+  } else
   document.getElementById("abas").innerHTML =
     `<label for="selSemana">Semana</label>
      <div class="sel"><select id="selSemana">
        <option value="mes"${atual==="mes" ? " selected" : ""}>Resumo de ${MESES[+estado.mes.split("-")[1]-1]}</option>
        ${semanas.slice().reverse().map(S => `<option value="${S.chave}"${atual===S.chave ? " selected" : ""}>${rotSemana(S)}</option>`).join("")}
      </select></div>`;
-  /* técnicos que aparecem no mês selecionado, em ordem alfabética */
-  const tecMes = [...new Set(SEM.filter(S => S.mes === estado.mes).flatMap(S => S.sem.demandas.flatMap(tecsDe)))]
+  /* técnicos do mês selecionado (no Dashboards, do período escolhido), em ordem alfabética */
+  const baseTec = estado.vista === "dash" ? SEM.filter(S => estado.periodo === "todos" || S.mes === estado.periodo) : SEM.filter(S => S.mes === estado.mes);
+  const tecMes = [...new Set(baseTec.flatMap(S => S.sem.demandas.flatMap(tecsDe)))]
     .sort((a,b) => a.localeCompare(b, "pt-BR"));
   if (estado.tecnico && !tecMes.includes(estado.tecnico)) tecMes.unshift(estado.tecnico);
   document.getElementById("abas").insertAdjacentHTML("beforeend",
@@ -739,7 +914,7 @@ function renderNav(){
        ${tecMes.map(t => `<option value="${esc(t)}"${t===estado.tecnico ? " selected" : ""}>${esc(t)}</option>`).join("")}
      </select></div>`);
   document.getElementById("selTecnico").addEventListener("change", e => { estado.tecnico = e.target.value; render(); });
-  document.getElementById("selSemana").addEventListener("change", e => {
+  if (estado.vista !== "dash") document.getElementById("selSemana").addEventListener("change", e => {
     const v = e.target.value;
     if (v === "mes") estado.vista = "mes"; else { estado.vista = "semana"; estado.semana = v; }
     render();
@@ -756,11 +931,135 @@ function renderNav(){
   }));
 }
 
+
+/* --- Detalhe da atividade (ao clicar no card) --- */
+let ITENS = {};
+const ROTULO_ESTADO = {feita:["Realizada","ok"], realizada:["Concluída, sem horário registrado","ok"], andamento:["Em andamento","warn"], agendada:["Agendada","warn"]};
+function abrirDetalhe(id){
+  const x = ITENS[id]; if (!x) return;
+  const [stTxt, stCls] = ROTULO_ESTADO[x.estado];
+  const linhas = [];
+  linhas.push(["Cliente", `<span class="det-cor" style="--cor:${corCli(x.cliente)}"></span>${esc(x.cliente)}`]);
+  if (x.titulo !== x.cliente) linhas.push(["Local / unidade", esc(x.titulo)]);
+  if (x.qtd > 1) linhas.push(["Unidades", `${x.qtd} unidades atendidas na mesma visita`]);
+  if (x.tipo) linhas.push(["Tipo de demanda", esc(x.tipo)]);
+  if (x.etapa) linhas.push(["Etapa", esc(x.etapa)]);
+  if (x.local) linhas.push(["Detalhe", esc(x.local)]);
+  linhas.push(["Data", `${NOMES[x.dt.getDay()]}, ${x.dt.getDate()} de ${MESES[x.dt.getMonth()]} de ${x.dt.getFullYear()}`]);
+  if (x.ag !== null) linhas.push(["Horário agendado", hora(x.ag) + (x.agFim !== null ? " às " + hora(x.agFim) : "")]);
+  if (x.ini !== null) linhas.push(["Início", hora(x.ini)]);
+  if (x.fim !== null) linhas.push(["Término", hora(x.fim)]);
+  if (x.estado === "feita") linhas.push(["Duração", fmt(x.min)]);
+  const tl = listaTec(x);
+  linhas.push([tl.length > 1 ? `Técnicos (${tl.length})` : "Técnico", tl.length ? tl.map(t => `<span class="det-tec">${esc(t)}</span>`).join("") : "Não informado"]);
+  const caixa = document.getElementById("detalhe");
+  caixa.innerHTML = `<div class="det-caixa" style="--cor:${corCli(x.cliente)}">
+    <div class="det-topo"><div><div class="eyebrow">Detalhe da atividade</div><h3 id="detTitulo">${esc(x.titulo)}</h3></div>
+      <button class="det-fechar" aria-label="Fechar">×</button></div>
+    <span class="det-status ${stCls}">${stTxt}</span>
+    <dl class="det-lista">${linhas.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+  </div>`;
+  caixa.classList.add("aberto");
+  caixa.querySelector(".det-fechar").addEventListener("click", fecharDetalhe);
+  caixa.querySelector(".det-fechar").focus();
+}
+function fecharDetalhe(){ document.getElementById("detalhe").classList.remove("aberto"); }
+document.getElementById("detalhe").addEventListener("click", e => { if (e.target.id === "detalhe") fecharDetalhe(); });
+document.getElementById("semana").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) abrirDetalhe(c.dataset.id); });
+document.getElementById("semana").addEventListener("keydown", e => {
+  const c = e.target.closest(".card"); if (c && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); abrirDetalhe(c.dataset.id); }
+});
+
+/* --- Dashboards ---
+   Todos os gráficos mostram os valores escritos (sem depender de passar o mouse). */
+function barrasH(alvo, dados, opts = {}){
+  /* dados: [{nome, min, n, cor}] em ordem; opts.max = máximo de linhas (o resto vira "Outros") */
+  let lista = dados.slice();
+  if (opts.max && lista.length > opts.max && !document.body.classList.contains("fluido")){
+    const resto = lista.slice(opts.max - 1);
+    lista = lista.slice(0, opts.max - 1);
+    lista.push({nome:`Outros (${resto.length})`, min: resto.reduce((a,d) => a + d.min, 0), n: resto.reduce((a,d) => a + d.n, 0), outros:true});
+  }
+  /* a barra "Outros" soma vários itens: fica fora da escala para não distorcer as demais */
+  const maxV = Math.max(1, ...lista.filter(d => !d.outros).map(d => d.min));
+  document.getElementById(alvo).innerHTML = lista.length ? lista.map(d => `<div class="bh${d.outros ? " outros" : ""}" style="${d.cor ? `--cor:${d.cor}` : ""}">
+      <div class="nome">${d.cor ? "<i></i>" : ""}${esc(d.nome)}</div>
+      <div class="tr"><div style="width:${Math.min(100, d.min/maxV*100).toFixed(1)}%"></div></div>
+      <div class="v">${fmt(d.min)}<small>${plural(d.n, opts.um || "demanda", opts.varios || "demandas")}</small></div></div>`).join("")
+    : `<p class="sub-t">Sem horas registradas no período.</p>`;
+}
+function barrasV(alvo, dados){
+  /* dados: [{rot, min, sub, atual}] */
+  const maxV = Math.max(1, ...dados.map(d => d.min));
+  const area = document.getElementById(alvo);
+  area.innerHTML = dados.map(d => `<div class="bv${d.atual ? " atual" : ""}">
+      <div class="trilho"><div class="val">${d.min ? fmt(d.min) : "0h"}${d.sub ? `<small>${d.sub}</small>` : ""}</div>
+      <div class="col" data-p="${d.min / maxV}"></div></div>
+      <div class="rot">${d.rot}</div></div>`).join("");
+  /* altura das barras em pixels: espaço da coluna menos o rótulo de valor */
+  area.querySelectorAll(".bv").forEach(b => {
+    const tr = b.querySelector(".trilho"), val = b.querySelector(".val"), col = b.querySelector(".col");
+    col.style.height = Math.max(3, (tr.clientHeight - val.offsetHeight - 6) * +col.dataset.p) + "px";
+  });
+  return maxV;
+}
+function mostrarDash(L){
+  const sems = L.filter(S => estado.periodo === "todos" || S.mes === estado.periodo);
+  const itens = sems.flatMap(S => S.itens);
+  const feitas = itens.filter(x => x.estado === "feita");
+  const totalMin = feitas.reduce((a,x) => a + x.min, 0);
+  const nConc = soma(itens.filter(x => x.estado === "feita" || x.estado === "realizada"));
+  const semComHoras = sems.filter(S => S.totalMin > 0);
+  const media = semComHoras.length ? totalMin / semComHoras.length : 0;
+  const periodoTxt = estado.periodo === "todos"
+    ? (sems.length ? `Todo o período, de ${sems[0].seg.getDate()} de ${MESES[sems[0].seg.getMonth()]} a ${sems[sems.length-1].fimSem.getDate()} de ${MESES[sems[sems.length-1].fimSem.getMonth()]} de ${sems[sems.length-1].fimSem.getFullYear()}` : "Todo o período")
+    : cap(nomeMes(estado.periodo));
+  cabecalho(periodoTxt + sufixoFiltro(), "Dashboards", "neutro",
+    [[fmt(totalMin), "Horas trabalhadas"], [nConc, "Demandas concluídas"], [sems.length, "Semanas"], [fmt(media), "Média por semana"]]);
+
+  /* 1. horas por semana, com linha de média */
+  document.getElementById("dSemSub").textContent =
+    `Duração das atividades concluídas em cada semana. Linha tracejada: média de ${fmt(media)} por semana.`;
+  const maxSem = barrasV("dSemanas", sems.map(S => ({
+    rot: rotSemana(S), min: S.totalMin, atual: S === sems[sems.length-1],
+    sub: `${plural(soma(S.concluidas),"demanda","demandas")}${S.agendadas.length ? `, ${S.agendadas.length} agend.` : ""}`
+  })));
+  const area = document.getElementById("dSemanas");
+  const tr = area.querySelector(".trilho");
+  if (tr && media){
+    const val = area.querySelector(".val");
+    const util = tr.clientHeight - val.offsetHeight - 6;
+    const topo = tr.offsetTop + tr.clientHeight - util * (media / maxSem);
+    area.insertAdjacentHTML("beforeend", `<div class="linha-media" style="top:${topo}px"><span>média ${fmt(media)}</span></div>`);
+  }
+
+  /* 2. por tipo */
+  const agrupar = (lista, chave) => {
+    const g = {};
+    lista.forEach(x => [].concat(chave(x)).forEach(k => { (g[k] ||= {nome:k, min:0, n:0}); g[k].min += x.min; g[k].n += x.qtd; }));
+    return Object.values(g).sort((a,b) => b.min - a.min || b.n - a.n);
+  };
+  barrasH("dTipos", agrupar(feitas, x => x.tipo || "Sem tipo"));
+  /* 3. por cliente (com a cor do cliente) */
+  barrasH("dClientes", agrupar(feitas, x => x.cliente).map(d => ({...d, cor: corCli(d.nome)})), {max: 9});
+  /* 4. por técnico: cada técnico soma a duração das atividades em que participou */
+  const porTec = agrupar(feitas.filter(x => listaTec(x).length), x => listaTec(x)).map(d => ({...d, n: d.n}));
+  barrasH("dTecnicos", porTec, {max: 11, um:"atividade", varios:"atividades"});
+  /* 5. por dia da semana */
+  const ordem = [1,2,3,4,5,6,0];
+  const porDia = ordem.map(dw => ({rot: SIGLAS[dw], min: feitas.filter(x => x.dt.getDay() === dw).reduce((a,x) => a + x.min, 0),
+                                   n: soma(feitas.filter(x => x.dt.getDay() === dw))}));
+  barrasV("dDias", porDia.map(d => ({rot: d.rot, min: d.min, sub: plural(d.n,"demanda","demandas")})));
+}
+
 function render(){
   if (!MODO_TV) renderNav();
   document.body.classList.toggle("filtrado", !!estado.tecnico);
   const L = semanasFiltradas();
-  if (estado.vista === "mes") mostrarMes(estado.mes, L);
+  ITENS = {}; L.forEach(S => S.itens.forEach(x => ITENS[x.id] = x));
+  document.body.classList.toggle("vista-dash", estado.vista === "dash");
+  if (estado.vista === "dash") mostrarDash(L);
+  else if (estado.vista === "mes") mostrarMes(estado.mes, L);
   else mostrarSemana(L.find(S => S.chave === estado.semana) || L[L.length-1]);
 }
 
@@ -774,6 +1073,10 @@ addEventListener("keydown", e => { if (e.key === "Escape") fecharGaveta(); });
 
 /* Site: a navegação fica sempre visível. Com ?tv=1 no endereço, ela some (para exibir em TV). */
 if (!MODO_TV) document.body.classList.add("com-nav");
+
+document.getElementById("vProg").addEventListener("click", () => { if (estado.vista === "dash"){ estado.vista = "semana"; render(); } });
+document.getElementById("vDash").addEventListener("click", () => { if (estado.vista !== "dash"){ estado.vista = "dash"; render(); } });
+addEventListener("keydown", e => { if (e.key === "Escape") fecharDetalhe(); });
 
 /* --- Modo diurno / noturno ---
    Padrão: noturno. No navegador, a escolha fica guardada. Na TV, use ?tema=claro no endereço para o diurno. */
@@ -791,12 +1094,24 @@ document.getElementById("btnTema").addEventListener("click", () => {
 });
 
 /* --- Escala do palco para qualquer resolução --- */
+/* Telas grandes (a partir de 1280 px de largura): palco de 1920x1080 ajustado à tela.
+   Telas menores (notebook pequeno, tablet, celular): layout fluido, com rolagem. */
+let fluidoAtual = null;
 function ajustar(){
   const st = document.getElementById("stage");
-  const k = Math.min(innerWidth/1920, innerHeight/1080);
-  st.style.transform = `translate(${(innerWidth-1920*k)/2}px, ${(innerHeight-1080*k)/2}px) scale(${k})`;
+  const fluido = !MODO_TV && innerWidth < 1280;
+  document.body.classList.toggle("fluido", fluido);
+  if (fluido) st.style.transform = "none";
+  else {
+    const k = Math.min(innerWidth/1920, innerHeight/1080);
+    st.style.transform = `translate(${(innerWidth-1920*k)/2}px, ${(innerHeight-1080*k)/2}px) scale(${k})`;
+  }
+  const mudou = fluidoAtual !== null && fluidoAtual !== fluido;
+  fluidoAtual = fluido;
+  return mudou;
 }
-addEventListener("resize", () => { ajustar(); });
+let tResize = null;
+addEventListener("resize", () => { const mudou = ajustar(); clearTimeout(tResize); tResize = setTimeout(() => { if (mudou || document.body.classList.contains("fluido")) render(); }, 150); });
 ajustar();
 render();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
