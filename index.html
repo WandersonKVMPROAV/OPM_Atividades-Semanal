@@ -16,6 +16,7 @@
     --text:#E9F0F4; --muted:#93A9B7; --faint:#647D8C;
     --ok:#4FBF8F; --warn:#E3A34A;
     --text2:#CAD8E1; --barra:#9DB4C3; --fora:rgba(0,0,0,.22); --destaque:#6FB6DA;
+    --vidro:rgba(18,36,48,.66); --card-vidro:rgba(42,74,94,.72); --solido:#152938; --linha-topo:rgba(217,162,78,.35);
     --k:1;
   }
   /* Modo diurno */
@@ -26,6 +27,7 @@
     --text:#355564; --muted:#6A8492; --faint:#97ABB6;
     --ok:#1E8A5A; --warn:#A8650A;
     --text2:#355564; --barra:#8FA6B3; --fora:#F3F6F8; --destaque:#355564;
+    --vidro:rgba(255,255,255,.72); --card-vidro:rgba(237,243,246,.9); --solido:#FFFFFF; --linha-topo:rgba(210,160,90,.45);
   }
   .marca .logo-claro{display:none}
   body.claro .marca .logo-claro{display:block}
@@ -115,7 +117,8 @@
   .dia-topo p{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.35;min-height:19px}
   .dia-topo p b{color:var(--text);font-weight:600}
   .corpo{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;overflow-y:auto;overflow-x:hidden;padding:10px;
-         scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+         scrollbar-width:none}
+  .corpo::-webkit-scrollbar{display:none}
   .dia.vazio .corpo{align-items:center;justify-content:center;text-align:center;color:var(--faint);font-size:15px}
 
   .card{position:relative;flex:none;overflow:hidden;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--cor);
@@ -198,6 +201,26 @@
   body.vista-mes .cli{font-size:15px;padding:5px 0}
 
 
+
+  /* ---------- Fundo da página: azul-petróleo com dourado, inspirado na arte do Grupo KVM ---------- */
+  body{background:var(--bg) var(--fundo) center / cover no-repeat fixed}
+  :root{--fundo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' preserveAspectRatio='xMidYMid slice'%3E %3Cdefs%3E %3ClinearGradient id='b' x1='0' y1='0' x2='0.35' y2='1'%3E%3Cstop offset='0' stop-color='%23355766'/%3E%3Cstop offset='.55' stop-color='%23243845'/%3E%3Cstop offset='1' stop-color='%231C2D38'/%3E%3C/linearGradient%3E %3Cfilter id='f1' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='70'/%3E%3C/filter%3E %3Cfilter id='f2' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='45'/%3E%3C/filter%3E %3C/defs%3E %3Crect width='1600' height='1000' fill='url%28%23b%29'/%3E %3Cpath d='M-200 170 C 150 40, 420 260, 760 120 S 1200 -60, 1500 90 L 1500 -100 L -200 -100 Z' fill='%23C9A35A' opacity='0.55' filter='url%28%23f1%29'/%3E %3Cpath d='M380 330 C 620 200, 900 380, 1180 250 C 1320 190, 1420 260, 1700 200 L 1700 120 C 1400 180, 1250 100, 1050 180 C 800 280, 600 140, 380 330 Z' fill='%23B99A5E' opacity='0.35' filter='url%28%23f2%29'/%3E %3Cpath d='M-150 1100 C 50 820, 260 760, 520 860 C 700 930, 760 1060, 900 1120 Z' fill='%23B99A5E' opacity='0.28' filter='url%28%23f1%29'/%3E %3Cpath d='M900 1150 C 1050 900, 1250 760, 1480 820 C 1620 860, 1700 980, 1750 1100 Z' fill='%233F8590' opacity='0.55' filter='url%28%23f1%29'/%3E %3Cpath d='M1100 1120 C 1200 960, 1330 900, 1460 940 C 1560 970, 1620 1050, 1660 1120 Z' fill='%235A9AA0' opacity='0.35' filter='url%28%23f2%29'/%3E  %3C/svg%3E")}
+  body.claro{--fundo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' preserveAspectRatio='xMidYMid slice'%3E %3Cdefs%3E %3ClinearGradient id='b' x1='0' y1='0' x2='0.35' y2='1'%3E%3Cstop offset='0' stop-color='%23F3EFE6'/%3E%3Cstop offset='.55' stop-color='%23E9EEF0'/%3E%3Cstop offset='1' stop-color='%23E3ECEE'/%3E%3C/linearGradient%3E %3Cfilter id='f1' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='70'/%3E%3C/filter%3E %3Cfilter id='f2' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='45'/%3E%3C/filter%3E %3C/defs%3E %3Crect width='1600' height='1000' fill='url%28%23b%29'/%3E %3Cpath d='M-200 170 C 150 40, 420 260, 760 120 S 1200 -60, 1500 90 L 1500 -100 L -200 -100 Z' fill='%23E3C48C' opacity='0.55' filter='url%28%23f1%29'/%3E %3Cpath d='M380 330 C 620 200, 900 380, 1180 250 C 1320 190, 1420 260, 1700 200 L 1700 120 C 1400 180, 1250 100, 1050 180 C 800 280, 600 140, 380 330 Z' fill='%23E8D2A6' opacity='0.45' filter='url%28%23f2%29'/%3E %3Cpath d='M-150 1100 C 50 820, 260 760, 520 860 C 700 930, 760 1060, 900 1120 Z' fill='%23E8D2A6' opacity='0.35' filter='url%28%23f1%29'/%3E %3Cpath d='M900 1150 C 1050 900, 1250 760, 1480 820 C 1620 860, 1700 980, 1750 1100 Z' fill='%239CC7CC' opacity='0.55' filter='url%28%23f1%29'/%3E %3Cpath d='M1100 1120 C 1200 960, 1330 900, 1460 940 C 1560 970, 1620 1050, 1660 1120 Z' fill='%23B8D8DB' opacity='0.45' filter='url%28%23f2%29'/%3E  %3C/svg%3E")}
+  /* painéis translúcidos, para o fundo aparecer por trás das colunas */
+  .dia, aside, .painel{background:var(--vidro);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .card{background:var(--card-vidro)}
+  .card.agendada{background:transparent}
+  #btnMenu, #selSemana, #selTecnico, #selPeriodo, #btnTema, .vistas{background:var(--vidro);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  #selSemana option, #selTecnico option, #selPeriodo option{background:var(--solido)}
+  #gaveta{background:var(--solido)}
+  .det-caixa{background:var(--solido)}
+  .cal-cab{background:transparent}
+  header{border-bottom-color:var(--linha-topo)}
+
+  /* linha dourada reta dividindo o cabeçalho do restante da página */
+  header{border-bottom:2px solid var(--dourado) !important}
+  :root{--dourado:rgba(217,162,78,.85)}
+  body.claro{--dourado:rgba(210,160,90,.75)}
   /* ---------- Cantos mais suaves ---------- */
   .dia, aside, .painel{border-radius:14px}
   .card{border-radius:8px}
@@ -208,6 +231,7 @@
   /* ---------- Card clicável ---------- */
   .card{cursor:pointer;transition:border-color .15s, background-color .15s}
   .card:hover{border-color:var(--line2);background-color:var(--card2)}
+  .card:hover{background:var(--card2)}
   .card.agendada:hover{background-color:rgba(127,160,185,.06)}
   .card:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 
@@ -743,7 +767,7 @@ function desenharCards(S, kInicial = 1){
   /* 4 px de folga por dia: cobrem arredondamentos de fonte e de escala em cada navegador */
   S.dias.forEach((d, i) => d.alt = corpos[i].clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 4);
   const alt = Math.min(...S.dias.map(d => d.alt));
-  const larg = corpos[0].clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const larg = Math.min(...corpos.map(c => c.clientWidth)) - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const med = document.createElement("div");
   med.style.cssText = `position:absolute;visibility:hidden;left:0;top:0;width:${larg}px;display:flex;flex-direction:column`;
   stage.appendChild(med);
@@ -798,7 +822,7 @@ function desenharCards(S, kInicial = 1){
      diminui um pouco o texto e redesenha; como último recurso a coluna ganha rolagem própria */
   const passou = corpos.some(c => c.scrollHeight > c.clientHeight + 1) ||
                  [...document.querySelectorAll(".dia .card")].some(c => c.scrollHeight > c.clientHeight + 1);
-  if (passou && k > 0.62) desenharCards(S, k - 0.03);
+  if (passou && k > 0.55) desenharCards(S, k - 0.03);
 }
 
 /* --- Vista do mês: calendário + horas por semana --- */
