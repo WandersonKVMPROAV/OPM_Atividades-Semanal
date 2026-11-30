@@ -114,7 +114,8 @@
   .dia-topo h2 small{font-size:15px;font-weight:500;color:var(--muted)}
   .dia-topo p{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.35;min-height:19px}
   .dia-topo p b{color:var(--text);font-weight:600}
-  .corpo{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;overflow:hidden;padding:10px}
+  .corpo{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;overflow-y:auto;overflow-x:hidden;padding:10px;
+         scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
   .dia.vazio .corpo{align-items:center;justify-content:center;text-align:center;color:var(--faint);font-size:15px}
 
   .card{position:relative;flex:none;overflow:hidden;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--cor);
@@ -727,7 +728,7 @@ function cardHTML(x, h){
 }
 
 const ALT_FIXA = 150, GAP = 6;
-function desenharCards(S){
+function desenharCards(S, kInicial = 1){
   const stage = document.getElementById("stage");
   const corpos = [...document.querySelectorAll(".dia .corpo")];
   if (!corpos.length) return;
@@ -739,17 +740,19 @@ function desenharCards(S){
   }
   const cs = getComputedStyle(corpos[0]);
   /* altura útil de cada dia (o cabeçalho do dia pode ter uma ou duas linhas) */
-  S.dias.forEach((d, i) => d.alt = corpos[i].clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom));
+  /* 4 px de folga por dia: cobrem arredondamentos de fonte e de escala em cada navegador */
+  S.dias.forEach((d, i) => d.alt = corpos[i].clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 4);
   const alt = Math.min(...S.dias.map(d => d.alt));
   const larg = corpos[0].clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const med = document.createElement("div");
   med.style.cssText = `position:absolute;visibility:hidden;left:0;top:0;width:${larg}px;display:flex;flex-direction:column`;
   stage.appendChild(med);
-  const medirTudo = () => S.itens.forEach(x => { med.innerHTML = cardHTML(x, 0); x.hMin = med.firstElementChild.offsetHeight; });
+  /* altura mínima de cada card = altura do conteúdo, arredondada para cima, com 1 px de folga */
+  const medirTudo = () => S.itens.forEach(x => { med.innerHTML = cardHTML(x, 0); x.hMin = Math.ceil(med.firstElementChild.scrollHeight) + 1; });
   const minimoDia = d => d.lista.reduce((a,x) => a + x.hMin, 0) + GAP*Math.max(0, d.lista.length-1);
 
-  let k = 1;
-  stage.style.setProperty("--k", k); medirTudo();
+  let k = kInicial;
+  stage.style.setProperty("--k", k.toFixed(2)); medirTudo();
   while (S.dias.some(d => minimoDia(d) > d.alt) && k > 0.7){ k -= 0.03; stage.style.setProperty("--k", k.toFixed(2)); medirTudo(); }
 
   const maxDia = Math.max(1, ...S.dias.map(d => d.min));
@@ -791,6 +794,11 @@ function desenharCards(S){
     corpos[i].innerHTML = html.join("");
   });
   med.remove();
+  /* conferência final: se algum card ainda passar do fim da coluna (fonte diferente, zoom do navegador),
+     diminui um pouco o texto e redesenha; como último recurso a coluna ganha rolagem própria */
+  const passou = corpos.some(c => c.scrollHeight > c.clientHeight + 1) ||
+                 [...document.querySelectorAll(".dia .card")].some(c => c.scrollHeight > c.clientHeight + 1);
+  if (passou && k > 0.62) desenharCards(S, k - 0.03);
 }
 
 /* --- Vista do mês: calendário + horas por semana --- */
