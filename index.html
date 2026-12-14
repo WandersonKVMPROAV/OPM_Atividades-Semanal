@@ -461,6 +461,9 @@
   .card .c-obs{font-size:calc(12.5px*var(--k));line-height:1.3;color:var(--warn);display:flex;gap:6px;align-items:flex-start}
   .card .c-obs::before{content:"!";flex:none;width:calc(14px*var(--k));height:calc(14px*var(--k));border-radius:50%;border:1.5px solid currentColor;
                        font-size:calc(10px*var(--k));font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .tipo-nome{gap:12px;white-space:normal}
+  .tipo-nome .tn{min-width:0;line-height:1.25}
+  .tipo-nome em{flex:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -659,6 +662,26 @@ const SEMANAS = [
       {...IT, data:"2026-12-04", titulo:"Ciclo 3 - (MG) Belo Horizonte - PAD", inicio:"09:00", fim:"10:00", tecnico:"Charles Rany"},
       {data:"2026-12-04", cliente:"CTMM", tipo:"Preventiva", inicio:"07:00", fim:"09:00", tecnico:"Marco Alves"}
     ]
+  },
+  { /* 07 a 11/12. Informado no chat em 09/12; Bitrix (grupo 36) sem cards na semana.
+       ItaúSA e BFC: unidades do Itaú IBBA (como nos cards antigos do Bitrix) */
+    atualizadoEm: "14/12/2026",
+    demandas: [
+      {...IT, data:"2026-12-07", titulo:"Ciclo 3 - (DF) Brasília - XXI e Plataforma", qtd:2, inicio:"08:00", fim:"09:00", tecnico:"Gabriel Pereira"},
+      {...IT, data:"2026-12-07", titulo:"Ciclo 3 - (MG) Juiz de Fora - Plataforma", inicio:"09:00", fim:"10:20", tecnico:"Floriano Borges"},
+      {data:"2026-12-07", cliente:"Banco Pine", tipo:"Preventiva", inicio:"07:00", fim:"10:00", tecnico:GP},
+      {...IT, data:"2026-12-07", titulo:"Ciclo 3 - (PE) Recife - Polo/Private/EMP", qtd:3, inicio:"10:00", fim:"13:06", tecnico:"Victor Souza"},
+      {data:"2026-12-07", cliente:"Itaú IBBA", titulo:"BFC", tipo:"Corretiva", inicio:"11:00", fim:"12:00", tecnico:["Guilherme Madi","Wanderson Inácio"]},
+      {data:"2026-12-07", cliente:"Itaú IBBA", titulo:"ItaúSA", tipo:"Atendimento emergencial", etapa:"Corretiva", inicio:"15:00", fim:"16:30", tecnico:GP},
+
+      {data:"2026-12-08", cliente:"Lefosse", titulo:"Lefosse RJ", tipo:"Corretiva", etapa:"Apoio remoto", inicio:"09:00", fim:"11:00", tecnico:GP},
+      {data:"2026-12-08", cliente:"Lefosse", titulo:"Lefosse SP", tipo:"Corretiva", inicio:"13:00", fim:"16:00", tecnico:GP},
+      {data:"2026-12-08", cliente:"HOB", tipo:"Atendimento remoto", inicio:"10:00", fim:"14:00", tecnico:"Guilherme Madi"},
+
+      {data:"2026-12-10", cliente:"P&G", titulo:"P&G SP", tipo:"Corretiva", inicio:"09:00", fim:"12:00", tecnico:["Guilherme Madi","Wanderson Inácio"]},
+
+      {data:"2026-12-11", cliente:"MUFG", tipo:"Preventiva", agendado:"07:00", inicio:"07:00", fim:"09:00", tecnico:GP}
+    ]
   }
 ];
 
@@ -678,7 +701,10 @@ const CORES_CLIENTES = {
   "cimed":"#F5B400",          /* amarelo Cimed, tom mais quente para diferenciar do Mercado Livre */
   /* provisórias, até confirmar a logomarca: */
   "galeria":"#B79CF0", "supplier":"#A8D46F", "ribeiro caram":"#3FBFA6",
-  "motiva":"#3FC1D6", "ocp":"#E8C547", "lefosse":"#E67FB0", "benx":"#5B8DEF", "g4":"#D98A5F", "ctmm":"#5FD0B0"
+  "motiva":"#3FC1D6", "ocp":"#E8C547", "lefosse":"#E67FB0", "benx":"#5B8DEF", "g4":"#D98A5F", "ctmm":"#5FD0B0",
+  "p&g":"#003DA5",            /* azul P&G */
+  "mufg":"#E60000",           /* vermelho MUFG */
+  "hob":"#8FD18F"             /* provisória */
 };
 const LIVRES = ["#C9A2F2","#F5D76E","#9AD0A0","#E8B4D8","#B5D6F2","#F0C08A"];
 
@@ -804,7 +830,7 @@ function lateral(itens, completo, totalMin, pendentes, nota, atualizado){
       if (t.ag) info.push(plural(t.ag,"agendada","agendadas"));
       if (t.min) info.push(`${fmt(t.min)} registradas`);
     }
-    return `<div><div class="tipo-nome">${esc(t.nome)}<em>${completo ? fmt(t.min) : plural(t.n,"demanda","demandas")}</em></div>
+    return `<div><div class="tipo-nome"><span class="tn">${esc(t.nome)}</span><em>${completo ? fmt(t.min) : plural(t.n,"demanda","demandas")}</em></div>
       <div class="barra"><div style="width:${((completo ? t.min : t.n)/maxV*100).toFixed(1)}%"></div></div>
       <div class="tipo-info">${info.join(", ")}</div></div>`;
   }).join("") || `<p class="tipo-info">Nenhuma demanda.</p>`;
@@ -822,6 +848,10 @@ function lateral(itens, completo, totalMin, pendentes, nota, atualizado){
 function mostrarSemana(S){
   document.body.classList.remove("vista-mes");
   const pend = S.agendadas.length || S.emAndamento.length;
+  /* semana que ainda não terminou (sexta ainda não passou) fica como "Em andamento" */
+  const sextaSem = new Date(S.seg); sextaSem.setDate(S.seg.getDate() + 4);
+  const hoje0 = new Date(); hoje0.setHours(0,0,0,0);
+  const emCurso = hoje0 <= sextaSem;
   const a = S.seg, b = S.fimSem;
   const nConc = soma(S.concluidas), nAg = soma(S.agendadas), nAnd = soma(S.emAndamento);
   const kpis = [[nConc, "Concluídas"]];
@@ -832,7 +862,7 @@ function mostrarSemana(S){
   if (nAnd) kpis.push([nAnd, "Em andamento"]);
   if (nAg) kpis.push([nAg, "Agendadas"]);
   cabecalho(`Semana de ${a.getDate()}${a.getMonth()!==b.getMonth() ? " de "+MESES[a.getMonth()] : ""} a ${b.getDate()} de ${MESES[b.getMonth()]} de ${b.getFullYear()}`,
-            !S.itens.length ? "Sem demandas" : pend ? "Em andamento" : "Realizada", !S.itens.length ? "neutro" : pend ? "warn" : "ok", kpis);
+            !S.itens.length ? "Sem demandas" : (pend || emCurso) ? "Em andamento" : "Realizada", !S.itens.length ? "neutro" : (pend || emCurso) ? "warn" : "ok", kpis);
   document.getElementById("periodo").textContent += sufixoFiltro();
 
   const semTempo = S.itens.filter(x => x.estado === "realizada");
